@@ -1,0 +1,6 @@
+{
+  "default": false,
+  "max-one-sentence-per-line": {
+    "indentation": "    "
+  }
+}
