@@ -5,6 +5,7 @@
       }
   },
   "ignores": [
+    "CHANGELOG.md",
     "test/",
     "node_modules/"
   ],
