@@ -1,6 +1,32 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base"
+    "config:recommended",
+    ":semanticCommits",
+    ":maintainLockFilesWeekly",
+    "helpers:pinGitHubActionDigestsToSemver"
+  ],
+  "schedule": ["before 6am on monday"],
+  "packageRules": [
+    {
+      "description": "Keep ESLint and its plugins in one PR",
+      "groupName": "eslint",
+      "matchPackageNames": ["eslint", "@eslint/**", "eslint-plugin-**", "globals"]
+    },
+    {
+      "description": "markdownlint and its helpers move together",
+      "groupName": "markdownlint",
+      "matchPackageNames": ["markdownlint", "markdownlint-cli2", "markdownlint-rule-helpers"]
+    },
+    {
+      "description": "Automerge non-major dev dependency and action updates once CI passes",
+      "matchDepTypes": ["devDependencies", "action"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "automerge": true
+    }
   ]
 }

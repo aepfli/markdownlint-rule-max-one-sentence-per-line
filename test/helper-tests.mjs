@@ -1,11 +1,7 @@
-// @ts-check
-
-"use strict";
-
-const test = require("ava").default;
-const {
+import test from "ava";
+import {
   indentFor
-} = require("../helper");
+} from "../helper.js";
 
 const indentations = {
   "one-space": " ",
