@@ -51,6 +51,6 @@
     "eslint-plugin-unicorn": "80.0.0",
     "globals": "17.15.0",
     "markdownlint": "^0.42.2",
-    "markdownlint-cli2": "0.24.2"
+    "markdownlint-cli2": "0.25.0"
   }
 }
